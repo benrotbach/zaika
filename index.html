@@ -1,0 +1,55 @@
+<!doctype html><html lang="he" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>הפיקניק של זייקה</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#fdf6df;color:#293f42;font: bold 18px Arial,sans-serif;text-align:center}main{max-width:530px;margin:auto;padding:12px 14px 24px}button{font:inherit;color:inherit;border:none;background:#fffdf5;border-radius:24px;cursor:pointer;touch-action:manipulation;box-shadow:0 4px #ddcbac;padding:11px}button:active{transform:translateY(3px);box-shadow:none}header,nav,section{display:flex;align-items:center;justify-content:space-between;gap:10px}h1{font-size:clamp(22px,6vw,30px);margin:0}header button{font-size:16px}article{margin:16px 0;background:linear-gradient(#abe5df,#eaf5ce);border-radius:32px;overflow:hidden;position:relative;padding-top:12px}#talk{background:white;width:90%;min-height:65px;font-size:19px;line-height:1.25;position:relative;box-shadow:none}#talk:after{content:"";position:absolute;bottom:-11px;left:47%;border:12px solid transparent;border-top-color:white;border-bottom:0}svg{display:block;width:100%;height:clamp(190px,34dvh,310px)}#cloth{background-color:#fa9885;background-image:linear-gradient(90deg,#ffffff4d 50%,transparent 50%),linear-gradient(#ffffff4d 50%,transparent 50%);background-size:40px 40px;padding:10px}#plate{background:#fff9e7;border:6px solid white;border-radius:50%;margin:auto;width:85%;display:flex;justify-content:space-evenly;align-items:center;height:78px;box-shadow:0 5px #c77760}#plate span{font-size:40px;min-width:48px;color:#decfaf}section button{flex:1;padding:9px 0;font-size:17px}b{display:block;font-size:clamp(42px,12vw,64px);line-height:1.35}nav{margin-top:18px}nav button{flex:1;font-size:16px}#end{background:#176761;color:white;box-shadow:0 4px #114946}details{margin:20px auto;font-size:16px;line-height:1.5;font-weight:400}summary{cursor:pointer}p{text-align:right}#face{transform-origin:200px 170px;animation:sway 4s infinite ease-in-out} .pop{animation:pop .5s ease-out}@keyframes sway{50%{transform:rotate(4deg)}}@keyframes pop{40%{transform:translateY(-12px) scale(1.2)}}@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+
+#sky{position:absolute;top:32%;right:6%;background:none;box-shadow:none;font-size:48px;padding:4px;filter:drop-shadow(0 3px 0 #fff)}
+i{display:inline-block;width:1.08em;height:.88em;vertical-align:middle;position:relative}
+.bun,.patty,.toast{border-radius:50%;background:radial-gradient(ellipse at 35% 28%,#ffe4a0,#e59639 65%,#914323);box-shadow:inset 0 -.08em #a65524,inset 0 0 0 .03em #914323}
+.bun:after{content:"";position:absolute;left:24%;top:22%;width:.08em;height:.22em;border-radius:50%;background:#fff2b3;box-shadow:.2em 0 #fff2b3,.4em 0 #fff2b3;transform:skew(-20deg)}
+.toast{border-radius:28% 28% 10% 10%;width:.93em;height:.93em;background:radial-gradient(#ffc96c,#ffe29d);border:.09em solid #b56026;box-shadow:none;transform:rotate(-7deg)}
+.patty{background:radial-gradient(ellipse at 30% 30%,#ffce80,#ba5e22 65%,#813615);height:.79em}
+.patty:after{content:"";position:absolute;left:24%;top:35%;width:.09em;height:.065em;border-radius:50%;background:#844326;box-shadow:.32em -.08em #815120,.16em .13em #854515,.49em .1em #804321,-.02em .15em #63813e,.2em -.13em #659140}
+</style>
+<main><header><button id="sound" aria-label="צליל">🔊</button><h1>הפיקניק של זייקה</h1><button id="reset">מחדש</button></header>
+<article><button id="talk" aria-label="הקראה חוזרת">שלום! אני זייקה. מה נשים בצלחת?</button>
+<svg viewBox="0 0 400 260" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
+<circle cx="58" cy="60" r="31" fill="#ffe27a"/><path fill="white" d="M284 81q-12-23 15-24q15-43 48-9q36-6 29 33Z"/>
+<ellipse cx="45" cy="251" rx="215" ry="118" fill="#9ccd87"/><ellipse cx="380" cy="260" rx="230" ry="130" fill="#75ba88"/>
+<g id="flower"><path d="M54 230v-40" stroke="#458060" stroke-width="5"/><path d="M54 217q-20 0-21-16q20 0 21 16" fill="#458060"/><path d="M54 186c-40-12-4-36 0-12c5-24 40 0 0 12c40 12 4 36 0 12c-5 24-40 0 0-12" fill="#fff"/><circle cx="54" cy="186" r="8" fill="#ffc752"/></g><use href="#flower" transform="translate(393 24) scale(-.85 .85)"/>
+<g stroke="#764837" stroke-width="4" fill="#fff5df"><ellipse cx="200" cy="259" rx="85" ry="74" fill="#ed8260"/>
+<g id="face"><g id="ear" transform="rotate(-17 150 110)"><rect x="123" y="8" width="53" height="126" rx="27"/><rect x="137" y="25" width="25" height="89" rx="13" fill="#f5ac9e" stroke="none"/></g><use href="#ear" transform="translate(400) scale(-1 1)"/>
+<path d="M200 77C98 77 60 218 200 218S302 77 200 77Z"/>
+<g fill="#523629" stroke="none"><ellipse cx="164" cy="147" rx="7" ry="10"/><ellipse cx="236" cy="147" rx="7" ry="10"/><circle cx="166" cy="143" r="2.5" fill="white"/><circle cx="238" cy="143" r="2.5" fill="white"/><ellipse cx="145" cy="168" rx="15" ry="9" fill="#ffb29c"/><ellipse cx="255" cy="168" rx="15" ry="9" fill="#ffb29c"/></g>
+<path d="M192 159Q200 155 208 159L200 166Z" fill="#764837" stroke-linejoin="round"/><path d="M181 170q9 13 19-4q10 17 19 4" fill="none" stroke-linecap="round"/></g>
+<ellipse cx="130" cy="249" rx="30" ry="23"/><ellipse cx="270" cy="249" rx="30" ry="23"/></g></svg>
+<button id="sky" aria-label="משחק הצורות">⭐</button><div id="cloth"><div id="plate"></div></div></article>
+<section></section><nav><button id="more">🔄 עוד מאכלים</button><button id="end">סיימנו 🌷</button></nav>
+<details><summary>להורים · איך משחקים יחד?</summary><p>לחצו על הכוכב בשמיים כדי להחליף צורות. בשני הסבבים הראשונים אפשר לחפש מה עגול כמו לחמנייה או קציצת עוף, ואיפה נמצא העיגול באבוקדו. לפני הארוחה בחרו יחד מה להניח בצלחת של זייקה. אפשר ללחוץ על בועת הדיבור כדי לשמוע שוב, או לקרוא בקול. ההקראה תלויה בתמיכה בעברית במכשיר.</p><p>אחרי המשחק הניחו את המסך בצד. הגישו מאכל מוכר ואהוב ולצדו מעט ממאכל שפגשתם במשחק, במרקם ובחיתוך בטוחים לגילה. אפשר לשאול ״איפה הצבע שראינו אצל זייקה?״. גם להסתכל זה מספיק. תנו לה לבחור אם וכמה לאכול.</p></details></main>
+<script>
+const $=s=>document.querySelector(s),foods=[
+['bun','לחמנייה','היא עגולה! נעשה עיגול בידיים?'],['🥑','אבוקדו','הגלעין עגול כמו הלחמנייה. איפה הוא?'],['🌽','תירס','צהוב כמו כוכב! איפה הכוכב שלי?'],
+['toast','טוסט','יש לו ארבע פינות! נצביע על פינה אחת?'],['patty','קציצת עוף','היא עגולה! נצייר עיגול באוויר?'],['🌽','תירס','הגרגירים בשורות. נצייר קו עם האצבע?'],
+
+['🥒','מלפפון','ירוק וארוך! נצייר קו באוויר?'],['🍌','בננה','היא מתעגלת כמו חיוך. נחייך יחד?'],['🥚','ביצה','איזה צבע מתחבא בפנים?'],
+['🍅','עגבנייה','עגולה כמו כדור! נעשה עיגול בידיים?'],['🍞','לחם','איך מריח לחם חם? נרחרח יחד?'],['🥑','אבוקדו','בפנים הוא ירוק ורך. נמעך בכאילו?'],
+['🥕','גזר','איפה עוד יש כתום? אולי בחולצה שלי?'],['🧀','גבינה','את רואה חורים בגבינה של זייקה?'],['🍓','תות','יש לו כובע ירוק! איפה הראש שלך?'],
+['🥦','ברוקולי','עץ קטן! נרים ידיים כמו ענפים?'],['🍚','אורז','המון גרגירים קטנים. נראה עם האצבעות כמה קטנים?'],['🍐','אגס','יש לו בטן עגולה. איפה הבטן שלך?']]
+let offset=0,chosen=[],done=false,on=true
+const talk=$('#talk'),menu=$('section'),plate=$('#plate'),synth=window.speechSynthesis
+function speak(){if(!synth)return;synth.cancel();if(!on)return;let u=new SpeechSynthesisUtterance(talk.textContent);u.lang='he-IL';u.rate=.87;let v=synth.getVoices().find(v=>v.lang.startsWith('he'));if(v)u.voice=v;synth.speak(u)}
+function say(t){talk.textContent=t;speak()}
+function icon(x){return ['bun','toast','patty'].includes(x)?'<i class="'+x+'"></i>':x}
+let shapes=['⭐','🔵','🔺','🟩'],names=['כוכב','עיגול','משולש','ריבוע'],idx=0
+$('#sky').onclick=()=>{let prev=names[idx];idx=(idx+1)%4;$('#sky').textContent=shapes[idx];say('מצאת '+prev+'! עכשיו יש כאן '+names[idx]+'!')}
+function draw(){
+plate.replaceChildren()
+for(let i=0;i<3;i++){let a=document.createElement('span');a.innerHTML=icon(chosen[i]?.[0]||'☆');plate.append(a)}
+menu.replaceChildren()
+for(let f of foods.slice(offset,offset+3)){let b=document.createElement('button');b.innerHTML='<b>'+icon(f[0])+'</b>'+f[1];b.onclick=()=>{if(f[0]==="🌽"){$("#sky").textContent="⭐";idx=0}chosen.push(f);say(f[1]+'! '+f[2]);draw();plate.children[chosen.length-1].className='pop';if(chosen.length===3)finish(false);else if(offset<6){offset=6-offset-3;draw();plate.children[chosen.length-1].className="pop"}};menu.append(b)}
+}
+function finish(manual){done=true;menu.replaceChildren();$('#more').style.display='none';$('#end').textContent='עוד פיקניק 🧺';if(manual)say('תודה ששיחקת איתי! ננופף לשלום?');else menu.innerHTML='<div style="margin:auto">הפיקניק מוכן! אפשר להיפרד מזייקה 👋</div>'}
+function start(){offset=idx=0;$("#sky").textContent="⭐";chosen=[];done=false;$('#more').style.display='';$('#end').textContent='סיימנו 🌷';draw();say('שלום! אני זייקה. מה נשים בצלחת?')}
+$('#more').onclick=()=>{offset=(offset+3)%foods.length;draw();say('מה נגלה עכשיו?')}
+$('#end').onclick=()=>done?start():finish(true)
+$('#reset').onclick=start;talk.onclick=speak;$('#sound').onclick=()=>{on=!on;$('#sound').textContent=on?'🔊':'🔇';speak()};draw()
+</script></html>
