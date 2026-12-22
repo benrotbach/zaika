@@ -27,12 +27,12 @@ i{display:inline-block;width:1.08em;height:.88em;vertical-align:middle;position:
 <section></section><nav><button id="more">🔄 עוד מאכלים</button><button id="end">סיימנו 🌷</button></nav>
 <details><summary>⚙️ להורים · שם, קול והוראות</summary><div id="prefs">
 <label>איך זייקה יפנה אליה?<br><input id="nick" maxlength="24" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="שם או כינוי"></label><br>
-<label><input type="checkbox" id="robot"> הקראה ממוחשבת בעברית</label><br>
+<label><input type="checkbox" id="robot"> הקראה ממוחשבת למשפטים שאחרי הפתיחה</label><br>
 <label>ברכה משפחתית בתחילת המשחק<br><input type="file" accept="audio/*,.m4a" id="rec"></label>
 <p>אפשר לבחור הקלטת קול קצרה עד 1MB. למשל ״שלום מתוקה שלי! זה זייקה. מוכנה לחפש כוכבים?״ הברכה תתנגן בלחיצה על הבועה בפתיחה או על ״מחדש״.</p>
 <button id="save">שמירה וניגון</button> <button id="clear">מחיקת שם וקול</button>
 <div id="status" role="status"></div></div>
-<p>המשחק שומר את השם וההקלטה באחסון המקומי של הדפדפן או יישום הרשת. מי שיפתח אותו כאן יוכל לראות ולשמוע אותם. השם יוקרא רק בקול מקומי או כחלק מהקלטה שבחרתם.</p>
+<p>המשחק שומר את השם וההקלטה באחסון המקומי של הדפדפן או יישום הרשת. מי שיפתח אותו כאן יוכל לראות ולשמוע אותם. השם מופיע בבועה. כדי לשמוע אותו בפתיחה, בחרו הקלטה משפחתית הכוללת אותו במקום ברכת זייקה.</p>
 <p>חפשו את הצורה שעליה זייקה מצביע. מאחוריה מתחבא כוכב! אפשר לבחור כל מאכל גם בלי לחפש. נגיעה בזייקה מזמינה אותו לרקוד.</p><p>אחרי המשחק הניחו את המסך בצד. הגישו מאכל מוכר ואהוב ולצדו מעט ממאכל שפגשתם במשחק, במרקם ובחיתוך בטוחים לגילה. אפשר לשאול ״איפה הצבע שראינו אצל זייקה?״. גם להסתכל זה מספיק. תנו לה לבחור אם וכמה לאכול.</p></details></main>
 <script>
 const $=s=>document.querySelector(s),foods=[
@@ -49,18 +49,18 @@ const talk=$('#talk'),menu=$('section'),plate=$('#plate'),synth=window.speechSyn
 const key='zaika.v2',nick=$('#nick'),robot=$('#robot'),rec=$('#rec'),statusBox=$('#status')
 let prefs={},audio,ctx,opening=true,plain='',ticket=0
 try{prefs=JSON.parse(localStorage.getItem(key)||'{}')}catch{}
-function populate(){nick.value=prefs.name||'';robot.checked=!!prefs.robot;rec.value='';statusBox.textContent=prefs.clip?'ברכה משפחתית שמורה כאן':''}
+if(!prefs.speechV3)prefs.robot=false;function populate(){nick.value=prefs.name||'';robot.checked=!!prefs.robot;rec.value='';statusBox.textContent=prefs.clip?'ברכה משפחתית שמורה כאן':''}
 populate()
 function stop(){synth?.cancel();audio?.pause()}
 function speak(){
 stop();if(!on)return
-if(opening&&prefs.clip){audio=new Audio(prefs.clip);audio.play().catch(()=>statusBox.textContent='לא ניתן לנגן את הקובץ. נסו הקלטה אחרת.');return}
+if(opening){audio=new Audio(prefs.clip||"zaika-hello.mp3");audio.play().catch(()=>statusBox.textContent='לא ניתן לנגן את הקובץ. נסו הקלטה אחרת.');return}
 if(!synth||!prefs.robot)return
 let v=synth.getVoices().find(v=>v.localService===true&&/^he(-|$)/i.test(v.lang))
 let u=new SpeechSynthesisUtterance(v?talk.textContent:plain);u.lang='he-IL';u.rate=.94;u.pitch=1.08;if(v)u.voice=v;synth.speak(u)}
 function say(t,greet=false,play=true){opening=greet;plain=t;talk.textContent=greet&&prefs.name?t.replace('שלום!', 'שלום '+prefs.name+'!'):t;if(play)speak()}
 $('#save').onclick=async()=>{
-let id=++ticket,f=rec.files[0],next={name:nick.value.trim(),robot:robot.checked,clip:prefs.clip}
+let id=++ticket,f=rec.files[0],next={speechV3:true,name:nick.value.trim(),robot:robot.checked,clip:prefs.clip}
 if(f&&(f.size>1000000||!(/^audio\//.test(f.type)||/\.m4a$/i.test(f.name)))){statusBox.textContent='בחרו קובץ שמע עד 1MB';return}
 try{if(f)next.clip=await new Promise((resolve,reject)=>{let r=new FileReader();r.onload=()=>resolve(r.result);r.onerror=reject;r.readAsDataURL(f)})
 if(id!==ticket)return
@@ -75,7 +75,7 @@ let face=$('#face');face.classList.remove('jump');void face.getBoundingClientRec
 for(let i=0;i<(win?9:3);i++){let a=document.createElement('span');a.className='spark';a.textContent=win?'⭐':'🎵';a.style.left=(8+Math.random()*77)+'%';a.style.top=(55+Math.random()*24)+'%';$('article').append(a);setTimeout(()=>a.remove(),1450)}
 if(!on)return
 try{ctx??=new (window.AudioContext||window.webkitAudioContext)();ctx.resume();(win?[523,659,784,1047]:[392,523]).forEach((hz,i)=>{let o=ctx.createOscillator(),g=ctx.createGain(),t=ctx.currentTime+i*.12;o.frequency.value=hz;o.connect(g);g.connect(ctx.destination);g.gain.setValueAtTime(.001,t);g.gain.linearRampToValueAtTime(.085,t+.02);g.gain.exponentialRampToValueAtTime(.001,t+.36);o.start(t);o.stop(t+.4)})}catch{}}
-$('svg').onclick=()=>dance()
+$('svg').onclick=()=>{if(opening)speak();dance()}
 function deal(){order=[0,1,2];let n=Math.floor(Math.random()*3);order.push(...order.splice(0,n));target=order[round%3];if(round===0&&offset===0)target=order[1];else target=order[Math.floor(Math.random()*3)];$('#sky').textContent=shapes[target];$('#sky').setAttribute('aria-label','רמז '+names[target])}
 function clue(){return 'איפה '+names[target]+'?'}
 $('#sky').onclick=()=>{if(done)return;say('כוכב מתחבא מאחורי '+names[target]+'!');let b=menu.children[order.indexOf(target)];b.className='pop';setTimeout(()=>b.className='',550)}
@@ -89,7 +89,7 @@ say((hit?'מצאת כוכב! ':'')+f[1]+'! '+f[2]);if(round===3)finish(false)
 };menu.append(b)})
 }
 function finish(manual){done=true;menu.replaceChildren();$('#sky').hidden=true;$('#more').style.display='none';$('#end').textContent='עוד פיקניק 🧺';if(manual)say('תודה ששיחקת איתי! ננופף לשלום?');else{let b=document.createElement('button');b.textContent='⭐ ריקוד הכוכבים של זייקה';b.onclick=()=>dance(true);menu.append(b)}}
-function start(play=true){offset=round=0;chosen=[];done=false;$('#sky').hidden=false;$('#more').style.display='';$('#end').textContent='סיימנו 🌷';deal();draw();say('שלום! אני זייקה. '+clue(),true,play)}
+function start(play=true){offset=round=0;chosen=[];done=false;$('#sky').hidden=false;$('#more').style.display='';$('#end').textContent='סיימנו 🌷';deal();draw();say('שלום! אני זייקה. לחצי כאן כדי לשמוע אותי ▶',true,play)}
 $('#more').onclick=()=>{offset=(offset+3)%foods.length;deal();draw();say(clue())}
 $('#end').onclick=()=>done?start():finish(true)
 $('#reset').onclick=()=>start();talk.onclick=speak;$('#sound').onclick=()=>{on=!on;$('#sound').textContent=on?'🔊':'🔇';speak()};start(false)
